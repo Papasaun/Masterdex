@@ -1,0 +1,7 @@
+{
+  "name": "MasterDex",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
