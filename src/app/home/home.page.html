@@ -1,20 +1,116 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<!-- MENU LATERAL -->
+<ion-menu contentId="main-content">
+  <ion-header>
+    <ion-chip class="ion-padding-start ion-padding-top">
+      <ion-avatar>
+        <img alt="Silhouette of a person's head" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      </ion-avatar>
+      <ion-label>Chip Avatar</ion-label>
+    </ion-chip>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title>MasterDex</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
-</ion-content>
+  <!-- MENÚ PLEGABLE -->
+  <ion-accordion-group>
+    <ion-accordion value="first">
+      <ion-item slot="header" color="light">
+        <ion-label>POKÉDEX</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">POKEDEX NACIONAL</div>
+      <div class="ion-padding" slot="content">POKEDEX KANTO</div>
+      <div class="ion-padding" slot="content">POKEDEX JOHTO</div>
+      <div class="ion-padding" slot="content">POKEDEX HOENN</div>
+      <div class="ion-padding" slot="content">POKEDEX SINNOH</div>
+      <div class="ion-padding" slot="content">POKÉDEX TESELIA / UNOVA</div>
+      <div class="ion-padding" slot="content">POKÉDEX KALOS</div>
+      <div class="ion-padding" slot="content">POKÉDEX ALOLA</div>
+      <div class="ion-padding" slot="content">POKÉDEX GALAR</div>
+      <div class="ion-padding" slot="content">POKÉDEX PALDEA</div>
+    </ion-accordion>
+
+    <ion-accordion value="second">
+      <ion-item slot="header" color="light">
+        <ion-label>TABLA DE TIPOS</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">1ra GENERACIÓN</div>
+      <div class="ion-padding" slot="content">2da / 5ta GENERACIÓN</div>
+      <div class="ion-padding" slot="content">6ta GENERACIÓN / ACTUALIDAD</div>
+    </ion-accordion>
+
+    <ion-accordion value="third">
+      <ion-item slot="header" color="light">
+        <ion-label>JUEGOS</ion-label>
+      </ion-item>
+      <div class="ion-padding" slot="content">WHO'S THAT POKÉMON?</div>
+      <div class="ion-padding" slot="content">POKEQUIZ</div>
+    </ion-accordion>
+  </ion-accordion-group>
+
+  <!-- Contenido del menú (opcional) -->
+  <ion-content class="ion-padding"></ion-content>
+</ion-menu>
+
+<!-- PÁGINA PRINCIPAL -->
+<div class="ion-page" id="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-menu-button></ion-menu-button>
+      </ion-buttons>
+
+      <ion-title>Home</ion-title>
+
+      <!-- Icono de perfil (estético) -->
+      <ion-buttons slot="end">
+        <ion-button (click)="openProfile()">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="ion-padding">
+
+    <!-- VISTA CON SESIÓN -->
+    <ion-card *ngIf="isLogged; else noSession">
+      <ion-card-header>
+        <ion-card-title>Bienvenido</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Tu sesión está activa.</p>
+
+        <!-- Botón estético de "Datos del usuario" -->
+        <ion-button expand="block" class="ion-margin-top" (click)="openProfile()">
+          Datos del usuario
+        </ion-button>
+
+        <!-- Cerrar sesión -->
+        <ion-button expand="block" color="medium" fill="outline" class="ion-margin-top" (click)="logout()">
+          Cerrar sesión
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- VISTA SIN SESIÓN -->
+    <ng-template #noSession>
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Bienvenido</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>No hay sesión iniciada.</p>
+          <ion-button expand="block" class="ion-margin-top" (click)="goToLogin()">
+            Iniciar sesión
+          </ion-button>
+          <ion-button expand="block" color="primary" fill="outline" class="ion-margin-top" (click)="goToRegister()">
+            Registrarse
+          </ion-button>
+        </ion-card-content>
+      </ion-card>
+    </ng-template>
+
+  </ion-content>
+</div>

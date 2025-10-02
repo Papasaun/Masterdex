@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Crear cuenta</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="onRegister()">
+        <ion-item fill="outline">
+          <ion-label position="floating">Nombre</ion-label>
+          <ion-input [(ngModel)]="nombre" name="nombre" required></ion-input>
+        </ion-item>
+
+        <ion-item fill="outline" class="ion-margin-top">
+          <ion-label position="floating">Apellido</ion-label>
+          <ion-input [(ngModel)]="apellido" name="apellido" required></ion-input>
+        </ion-item>
+
+        <ion-item fill="outline" class="ion-margin-top">
+          <ion-label position="floating">Correo electrónico</ion-label>
+          <ion-input type="email" [(ngModel)]="email" name="email" required autocomplete="email"></ion-input>
+        </ion-item>
+
+        <ion-item fill="outline" class="ion-margin-top">
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input type="password" [(ngModel)]="password" name="password" required autocomplete="new-password"></ion-input>
+        </ion-item>
+
+        <ion-item fill="outline" class="ion-margin-top">
+          <ion-label position="floating">Confirmar contraseña</ion-label>
+          <ion-input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required autocomplete="new-password"></ion-input>
+        </ion-item>
+
+        <div *ngIf="errorMsg" class="error ion-margin-top">{{ errorMsg }}</div>
+        <div *ngIf="successMsg" class="success ion-margin-top">{{ successMsg }}</div>
+
+        <ion-button expand="block" class="ion-margin-top" type="submit">
+          Registrarme
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

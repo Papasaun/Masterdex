@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ingreso de Usuario</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form (ngSubmit)="onLogin()">
+        <!-- Correo -->
+        <ion-item fill="outline">
+          <ion-label position="floating">Correo electrónico</ion-label>
+          <ion-input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            autocomplete="email">
+          </ion-input>
+        </ion-item>
+
+        <!-- Contraseña -->
+        <ion-item fill="outline" class="ion-margin-top">
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input
+            type="password"
+            [(ngModel)]="password"
+            name="password"
+            required
+            autocomplete="current-password">
+          </ion-input>
+        </ion-item>
+
+        <!-- Botón ingresar -->
+        <ion-button class="ion-margin-top" expand="block" type="submit">
+          Ingresar
+        </ion-button>
+      </form>
+
+      <!-- Hipervínculo a Register -->
+      <div class="ion-text-center ion-margin-top">
+        <a routerLink="/register">¿No tienes cuenta? Regístrate aquí</a>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
